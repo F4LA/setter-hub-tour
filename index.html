@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setter Hub Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6FA;--surface:#FFFFFF;--surface2:#EAEFF6;--selected:#E4F0F8;--border:#D9DFEA;--borderSoft:#E3E8F0;
+  --text:#0B1324;--text2:#4A5670;--muted:#5D6A82;--accent:#1D6A99;--primary:#2278AC;--onPrimary:#fff;
+  --warn:#A04E0C;--warnBg:#FDF0E4;--good:#1F8A5B;--goodBg:#E3F3EB;--danger:#C24545;--dangerBg:#FBE9E9;
+  --tab:#FFFFFF;--overlay:rgba(8,13,26,.42);--purple:#8B46C9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#080D1A;--surface:#0F1A30;--surface2:#1A2A48;--selected:#18294A;--border:#22304D;--borderSoft:#1A2540;
+    --text:#E8EDF6;--text2:#A9B4C9;--muted:#8A97B0;--accent:#3899CC;--primary:#2278AC;
+    --warn:#F5B074;--warnBg:#2A1A10;--good:#4FB286;--goodBg:#10261C;--danger:#E07A7A;--dangerBg:#2A1214;
+    --tab:#0B1324;--overlay:rgba(3,6,14,.62);--purple:#C77DFF;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#080D1A;--surface:#0F1A30;--surface2:#1A2A48;--selected:#18294A;--border:#22304D;--borderSoft:#1A2540;
+  --text:#E8EDF6;--text2:#A9B4C9;--muted:#8A97B0;--accent:#3899CC;--primary:#2278AC;
+  --warn:#F5B074;--warnBg:#2A1A10;--good:#4FB286;--goodBg:#10261C;--danger:#E07A7A;--dangerBg:#2A1214;
+  --tab:#0B1324;--overlay:rgba(3,6,14,.62);--purple:#C77DFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.45}
+button,select,input,textarea{font:inherit;color:inherit}
+.display{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em;font-weight:400}
+header.top{position:sticky;top:0;z-index:5;background:var(--tab);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header.top .brand{font-size:26px;color:var(--accent);margin-right:8px}
+.demo{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.demo select{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 8px}
+nav.tabs{display:flex;gap:4px;padding:8px 16px;border-bottom:1px solid var(--borderSoft);background:var(--tab);overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:8px 14px;border-radius:999px;color:var(--text2);cursor:pointer;font-weight:600;white-space:nowrap}
+nav.tabs button.on{background:var(--selected);color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.banner{background:var(--surface2);border:1px dashed var(--border);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--text2);margin-bottom:14px}
+h2.sec{font-size:22px;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+h2.sec .count{font-family:'DM Sans';font-size:13px;background:var(--surface2);border-radius:999px;padding:1px 9px;color:var(--text2)}
+h2.sec.red{color:var(--danger)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--borderSoft);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row.overdue{box-shadow:inset 3px 0 0 var(--danger)}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--surface2);color:var(--text2);white-space:nowrap}
+.tag.k-BOOKING{background:var(--selected);color:var(--accent)}
+.tag.k-CASE{background:color-mix(in srgb,var(--purple) 16%,transparent);color:var(--purple)}
+.tag.k-CONFIRM,.tag.k-COMBINED{background:var(--warnBg);color:var(--warn)}
+.tag.k-MEET{background:var(--goodBg);color:var(--good)}
+.lead{font-weight:700;cursor:pointer;color:var(--text)}
+.lead:hover{color:var(--accent);text-decoration:underline}
+.meta{color:var(--muted);font-size:13px}
+.grow{flex:1;min-width:180px}
+.due{font-size:13px;color:var(--text2);white-space:nowrap}
+.due.late{color:var(--danger);font-weight:700}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--onPrimary)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;color:var(--text2)}
+.btn.danger{color:var(--danger)}
+.empty{padding:14px;color:var(--muted);font-size:14px}
+.flag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--dangerBg);color:var(--danger)}
+.flag.info{background:var(--goodBg);color:var(--good)}
+/* drawer */
+.overlay{position:fixed;inset:0;background:var(--overlay);display:none;z-index:20}
+.overlay.on{display:block}
+aside.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--border);z-index:21;transform:translateX(100%);transition:transform .2s;overflow-y:auto}
+aside.drawer.on{transform:none}
+.dhead{position:sticky;top:0;background:var(--tab);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;align-items:center;z-index:2}
+.dbody{padding:16px;display:flex;flex-direction:column;gap:14px}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+.box h3{margin:0 0 10px;font-size:18px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.kv span:nth-child(odd){color:var(--muted)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.chips{grid-template-columns:1fr}}
+.chip{border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;background:var(--surface);text-align:left}
+.chip:hover{border-color:var(--accent)}
+.chip small{display:block;color:var(--muted);font-size:12px}
+.chip b{font-size:14px}
+.v-good{color:var(--good)} .v-bad{color:var(--danger)} .v-warn{color:var(--warn)} .v-neutral{color:var(--text2)}
+.task{border:1px solid var(--borderSoft);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.task.covered{opacity:.6}
+.task .th{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msg{white-space:pre-wrap;background:var(--surface2);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:14px}
+.msg mark{background:color-mix(in srgb,var(--warn) 25%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.cs{border:1px solid var(--borderSoft);border-radius:10px;padding:10px;margin-top:8px}
+.aff{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+.aff.high{background:var(--goodBg);color:var(--good)} .aff.med{background:var(--warnBg);color:var(--warn)} .aff.low{background:var(--surface2);color:var(--text2)}
+.log{font-size:13px;color:var(--text2);margin:0;padding-left:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--borderSoft)}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text2)}
+label.f input,label.f textarea,label.f select{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text)}
+textarea{min-height:70px;resize:vertical}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:40;pointer-events:none}
+.toast.on{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:6px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}
+.stat .n{font-size:30px;line-height:1}
+.stat small{color:var(--muted)}
+body.practice .demo, body.practice .banner{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand display">SETTER HUB</span>
+  <span class="meta" id="whoLabel"></span>
+  <div class="demo">
+    <span>Demo:</span>
+    <label>Viewing as <select id="who"></select></label>
+    <label>Time <select id="simTime">
+      <option value="8:30">Tue Dec 1 · 8:30am ET</option>
+      <option value="14:00" selected>Tue Dec 1 · 2:00pm ET</option>
+      <option value="19:30">Tue Dec 1 · 7:30pm ET</option>
+      <option value="d2-9:00">Wed Dec 2 · 9:00am ET</option>
+    </select></label>
+    <button class="btn ghost" id="themeBtn" title="Toggle theme">◐</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<div class="overlay" id="ov"></div>
+<aside class="drawer" id="drawer"></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ demo data ============ */
+const TZ={ET:-5,CT:-6,MT:-7,PT:-8};
+const TZNAME={ET:'ET',CT:'CT',MT:'MT',PT:'PT'};
+// time in a zone -> UTC ms
+const T=(y,m,d,h,mi,z)=>Date.UTC(y,m-1,d,h,mi)-TZ[z]*3600e3;
+const SETTERS=['Emery','Luis'];
+const CLOSERS=['Rafael','Alan','Jess'];
+const VIDEO_LINK='strongstandard.com/before-your-call';
+const CASES=[
+  {client:'Maria R.',goal:'Lose 20+ lbs after kids',link:'ss.link/cs-maria'},
+  {client:'Carlos M.',goal:'Energy & stress as a busy dad',link:'ss.link/cs-carlos'},
+  {client:'Linda K.',goal:'Back pain, 50+, first time training',link:'ss.link/cs-linda'},
+  {client:'Steve P.',goal:'Stopped yo-yo dieting',link:'ss.link/cs-steve'},
+  {client:'Rosa T.',goal:'Strength after injury',link:'ss.link/cs-rosa'},
+];
+let leads=[
+ {id:1,name:'Sarah Demo',ig:'@sarah.fit.demo',setter:'Emery',closer:'Rafael',tz:'CT',booked:T(2026,11,30,11,0,'ET'),call:T(2026,12,2,15,0,'CT'),
+  struggle:'emotional eating at night',goal:'lose 25 lbs before summer',
+  closerContact:'unknown',videos:'unknown',caseStudy:'pending',caseLink:'',attendance:'unconfirmed',
+  done:{BOOKING:T(2026,11,30,11,8,'ET')},skipped:{},closerHub:{intro:null,confirmed:null},status:'booked'},
+ {id:2,name:'Mike Demo',ig:'@mike.demo',setter:'Emery',closer:'Alan',tz:'ET',booked:T(2026,12,1,10,0,'ET'),call:T(2026,12,2,10,30,'ET'),
+  struggle:'no time, travels for work',goal:'get back in shape',
+  closerContact:'unknown',videos:'committed',caseStudy:'pending',caseLink:'',attendance:'unconfirmed',
+  done:{BOOKING:T(2026,12,1,10,6,'ET')},skipped:{},closerHub:{intro:null,confirmed:null},status:'booked'},
+ {id:3,name:'Carla Demo',ig:'@carla.demo',setter:'Emery',closer:'Jess',tz:'PT',booked:T(2026,11,27,12,0,'ET'),call:T(2026,12,1,17,0,'PT'),
+  struggle:'back pain',goal:'move without pain',
+  closerContact:'reached',videos:'watched',caseStudy:'sent',caseLink:'ss.link/cs-linda',attendance:'confirmed',
+  done:{BOOKING:T(2026,11,27,12,5,'ET'),CASE:T(2026,11,28,10,0,'ET')},skipped:{},
+  closerHub:{intro:T(2026,11,28,15,0,'ET'),confirmed:T(2026,11,30,18,10,'ET')},status:'booked'},
+ {id:4,name:'Jorge Demo',ig:'@jorge.demo',setter:'Luis',closer:'Rafael',tz:'ET',booked:T(2026,11,25,15,0,'ET'),call:T(2026,12,3,16,0,'ET'),
+  struggle:'stress & poor sleep',goal:'more energy for his kids',
+  closerContact:'reached',videos:'not',caseStudy:'sent',caseLink:'ss.link/cs-carlos',attendance:'unconfirmed',
+  done:{BOOKING:T(2026,11,25,15,4,'ET'),CASE:T(2026,11,26,9,30,'ET')},skipped:{},closerHub:{intro:T(2026,11,26,12,0,'ET'),confirmed:null},status:'booked'},
+ {id:5,name:'Priya Demo',ig:'@priya.demo',setter:'Luis',closer:'Alan',tz:'MT',booked:T(2026,12,1,13,0,'ET'),call:T(2026,12,2,16,0,'MT'),
+  struggle:'tried every diet',goal:'stop yo-yo dieting',
+  closerContact:'unknown',videos:'unknown',caseStudy:'pending',caseLink:'',attendance:'unconfirmed',
+  done:{},skipped:{},closerHub:{intro:null,confirmed:null},status:'booked'},
+ {id:6,name:'Tom Demo',ig:'@tom.demo',setter:'Luis',closer:'Jess',tz:'ET',booked:T(2026,11,26,17,0,'ET'),call:T(2026,12,4,11,0,'ET'),
+  struggle:'knee injury',goal:'get strong again',
+  closerContact:'unknown',videos:'watched',caseStudy:'pending',caseLink:'',attendance:'unconfirmed',
+  done:{BOOKING:T(2026,11,26,17,10,'ET')},skipped:{},closerHub:{intro:null,confirmed:null},status:'booked'},
+ {id:7,name:'Dana Demo',ig:'@dana.demo',setter:'Emery',closer:'Alan',tz:'ET',booked:T(2026,11,28,11,0,'ET'),call:T(2026,12,1,19,30,'ET'),
+  struggle:'low energy',goal:'feel like herself again',
+  closerContact:'not',videos:'watched',caseStudy:'skipped',caseLink:'',attendance:'confirmed',
+  done:{BOOKING:T(2026,11,28,11,5,'ET'),CONFIRM:T(2026,11,30,18,0,'ET')},skipped:{CASE:T(2026,11,29,10,0,'ET')},closerHub:{intro:null,confirmed:null},status:'booked'},
+ {id:8,name:'Owen Demo',ig:'@owen.demo',setter:'Luis',closer:'Rafael',tz:'ET',booked:T(2026,12,1,9,0,'ET'),call:T(2026,12,1,18,0,'ET'),
+  struggle:'busy schedule',goal:'lose weight',
+  closerContact:'unknown',videos:'unknown',caseStudy:'pending',caseLink:'',attendance:'unconfirmed',
+  done:{BOOKING:T(2026,12,1,9,5,'ET')},skipped:{},closerHub:{intro:null,confirmed:null},status:'booked'},
+];
+const eod={
+  Emery:{submitted:null,draft:null},
+  Luis:{submitted:null,draft:null},
+};
+
+/* ============ state ============ */
+let state={who:'Emery',tab:'today',now:T(2026,12,1,14,0,'ET'),open:null,cs:{}};
+
+/* ============ time helpers ============ */
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function loc(ms,z){const d=new Date(ms+TZ[z]*3600e3);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes(),dow:d.getUTCDay()}}
+function dayKey(ms,z){const l=loc(ms,z);return Date.UTC(l.y,l.m-1,l.d)/864e5}
+function atLocal(dayK,h,mi,z){return dayK*864e5+(h*60+mi)*6e4-TZ[z]*3600e3}
+function hm(ms,z){const l=loc(ms,z);const h=l.h%12||12;return h+(l.mi?':'+String(l.mi).padStart(2,'0'):'')+(l.h<12?'am':'pm')}
+function dayLabel(ms,z){const l=loc(ms,z);return DOW[l.dow]+', '+MON[l.m-1]+' '+l.d}
+function fmt(ms,z){return dayLabel(ms,z)+' · '+hm(ms,z)+' '+TZNAME[z]}
+function relDay(ms,z){const diff=dayKey(ms,z)-dayKey(state.now,z);return diff===0?'today':diff===1?'tomorrow':diff===-1?'yesterday':dayLabel(ms,z)}
+
+/* ============ cadence engine ============ */
+// Returns the setter tasks for a lead following the cadence doc + crossover rules.
+function tasksFor(L){
+  if(L.status==='canceled')return[];
+  const z=L.tz,bDay=dayKey(L.booked,z),cDay=dayKey(L.call,z),away=cDay-bDay,cH=loc(L.call,z).h;
+  const t=[];
+  const add=(kind,due,note)=>t.push({kind,due,note:note||''});
+  add('BOOKING',L.booked+15*6e4,'Booking details, closer name and pre-call videos');
+  if(away>=2) add('CASE',L.booked+24*3600e3,'One relevant case study within 24h of booking');
+  let confirm=null,meet=null;
+  if(away<=1){
+    if(cH>=12) add('COMBINED',atLocal(cDay,9,30,z),'Next-day afternoon call: one morning message (confirm + Meet link)');
+    else if(cH<9) add('COMBINED',atLocal(bDay,19,0,z),'Early call: confirm + Meet link the evening before');
+    else {confirm=atLocal(bDay,19,0,z);meet=atLocal(cDay,8,0,z);}
+  } else {
+    confirm=atLocal(cDay-1,18,0,z);
+    if(cH>=12) meet=atLocal(cDay,9,30,z);
+    else if(cH>=9) meet=atLocal(cDay,8,0,z);
+    else {add('COMBINED',confirm,'Early call: confirm + Meet link the evening before');confirm=null;}
+  }
+  if(confirm) add('CONFIRM',confirm,'Closer contact, videos and attendance');
+  if(meet) add('MEET',meet,'Drop the Google Meet link in chat');
+  // status per task
+  for(const k of t){
+    k.lead=L;
+    if(L.done[k.kind]) {k.state='sent';k.at=L.done[k.kind];}
+    else if(L.skipped[k.kind]) {k.state='skipped';k.at=L.skipped[k.kind];}
+    else k.state='due';
+    // crossover: closer already confirmed in Closer Hub
+    if(k.state==='due' && L.closerHub.confirmed){
+      if(k.kind==='CONFIRM'){k.state='covered';k.at=L.closerHub.confirmed;}
+      if(k.kind==='COMBINED'){k.kind='MEET';k.note='Closer already confirmed → only the Meet link';}
+    }
+    if(k.state==='due' && k.kind==='CASE' && L.caseStudy==='sent'){k.state='sent'}
+    // call already happened → stale tasks drop
+    if(k.state==='due' && state.now>L.call) k.state='expired';
+  }
+  return t;
+}
+function flags(L){
+  const f=[];const z=L.tz;
+  if(dayKey(L.booked,z)===dayKey(L.call,z)||L.call-L.booked<12*3600e3) f.push({t:'Booking rule: same day / under 12h',c:''});
+  if(L.closerContact==='not' && state.now<L.call) f.push({t:'Closer hasn\'t reached out',c:''});
+  if(L.closerHub.confirmed) f.push({t:'Confirmed by closer',c:'info'});
+  return f;
+}
+
+/* ============ messages ============ */
+const first=n=>n.split(' ')[0];
+function message(k){
+  const L=k.lead,z=L.tz,day=relDay(L.call,z)==='today'?'today':DOW[loc(L.call,z).dow];
+  const time=hm(L.call,z)+' '+TZNAME[z],c=L.closer,n=first(L.name);
+  const meet='meet.google.com/abc-'+L.id+'xy-z';
+  const askCloser=L.closerContact!=='reached';
+  const askVideos=L.videos!=='watched';
+  if(k.kind==='BOOKING') return `Hey ${n}, you're all set! Your call is ${dayLabel(L.call,z)} at ${time} with ${c}, one of our coaches. Before the call, please watch these short videos so you get the most out of it: ${VIDEO_LINK}. Looking forward to getting you connected with ${c}!`;
+  if(k.kind==='CASE'){
+    const cs=L.caseLink?CASES.find(x=>x.link===L.caseLink):null;
+    return `Hey ${n}, wanted to drop this here before your call. You mentioned <mark>${L.struggle}</mark>, and ${cs?cs.client:'<mark>[client]</mark>'}'s story has some overlap with what you're working through. It gives you a look at their experience with the coaching: ${L.caseLink||'<mark>[case study link]</mark>'}. Looking forward to getting you connected with ${c}!`;
+  }
+  if(k.kind==='CONFIRM'){
+    let s=`Hey ${n}, just checking in`;
+    const parts=[];
+    if(askCloser) parts.push(`has ${c} reached out to you yet?`);
+    if(askVideos) parts.push(`have you had a chance to watch the videos I sent over? I want to make sure everything aligns with what you're looking for before your call.`);
+    else parts.push(`thanks for watching the videos!`);
+    s+='—'+parts.join(' Also, ')+` Are you still good for ${day} at ${time}?`;
+    return s;
+  }
+  if(k.kind==='MEET') return `Hey ${n}, I know the Google Meet link was sent to your email, but I'm dropping it right here so it's easy to find: ${meet}. You're set to meet with ${c} ${day==='today'?'today':day} at ${time}. Looking forward to hearing how your call goes!`;
+  if(k.kind==='COMBINED'){
+    let s=`Hey ${n}, `;
+    if(askCloser) s+=`has ${c} reached out to you? `;
+    if(askVideos) s+=`Just making sure you've had a chance to watch the videos before your call so you can see whether everything aligns with what you're looking for. `;
+    s+=`Are you still good for ${day} at ${time}? I'm dropping your Google Meet link here so it's easy to find: ${meet}. Looking forward to hearing how it goes!`;
+    return s;
+  }
+  return '';
+}
+const KIND={BOOKING:'BOOKED',CASE:'CASE STUDY',CONFIRM:'CONFIRM',MEET:'MEET LINK',COMBINED:'CONFIRM + MEET'};
+
+/* ============ tracking fields ============ */
+const FIELDS={
+  closerContact:{label:'Closer contact',opts:{unknown:['Unknown','neutral'],reached:['Reached out','good'],not:['Not reached out','bad']}},
+  videos:{label:'Videos',opts:{unknown:['Unknown','neutral'],not:['Not watched','bad'],committed:['Committed to watch','warn'],watched:['Watched','good']}},
+  caseStudy:{label:'Case study',opts:{pending:['Pending','warn'],sent:['Sent','good'],skipped:['Skipped','neutral']}},
+  attendance:{label:'Attendance',opts:{unconfirmed:['Unconfirmed','warn'],confirmed:['Confirmed','good'],reschedule:['Needs reschedule','bad']}},
+};
+
+/* ============ render ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
+function myLeads(){return state.who==='Manager'?leads:leads.filter(l=>l.setter===state.who)}
+
+function renderTabs(){
+  const tabs=state.who==='Manager'?[['manager','Team'],['calls','Appointments'],['eod','End of day']]:[['today','Today'],['calls','Appointments'],['eod','End of day']];
+  if(!tabs.find(t=>t[0]===state.tab))state.tab=tabs[0][0];
+  $('#tabs').innerHTML=tabs.map(([k,l])=>`<button class="${state.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('');
+  $('#whoLabel').textContent=state.who==='Manager'?'Setter manager':'Setter · '+state.who;
+}
+function taskRow(k,{showSetter}={}){
+  const L=k.lead,late=k.due<state.now;
+  return `<div class="row ${late?'overdue':''}">
+    <span class="tag k-${k.kind}">${KIND[k.kind]}</span>
+    <div class="grow"><span class="lead" data-open="${L.id}">${esc(L.name)}</span>
+      <div class="meta">Call ${fmt(L.call,L.tz)} · ${L.closer}${showSetter?' · setter '+L.setter:''}</div></div>
+    <span class="due ${late?'late':''}">${late?'Late · ':''}due ${hm(k.due,'ET')} ET</span>
+    <button class="btn primary" data-open="${L.id}" data-task="${k.kind}">Open</button>
+  </div>`;
+}
+function renderToday(){
+  const all=myLeads().flatMap(tasksFor).filter(k=>k.state==='due');
+  const today=dayKey(state.now,'ET');
+  const need=all.filter(k=>k.due<state.now).sort((a,b)=>a.due-b.due);
+  const later=all.filter(k=>k.due>=state.now&&dayKey(k.due,'ET')===today).sort((a,b)=>a.due-b.due);
+  const tom=all.filter(k=>dayKey(k.due,'ET')===today+1).sort((a,b)=>a.due-b.due);
+  const covered=myLeads().flatMap(tasksFor).filter(k=>k.state==='covered');
+  const alerts=myLeads().filter(L=>L.closerContact==='not'&&state.now<L.call&&L.status==='booked');
+  const sec=(title,list,cls,emptyMsg)=>`<h2 class="sec display ${cls||''}">${title} <span class="count">${list.length}</span></h2>
+    <div class="card">${list.length?list.map(k=>taskRow(k)).join(''):`<div class="empty">${emptyMsg}</div>`}</div>`;
+  return `<div class="banner">Mock-up with demo leads. Nothing is sent. Change <b>Time</b> at the top to watch tasks move.</div>
+    ${alerts.length?`<div class="card" style="border-color:var(--danger)">${alerts.map(L=>`<div class="row"><span class="flag">Closer alert</span><div class="grow"><b>${esc(L.name)}</b> says <b>${L.closer}</b> hasn't reached out · call ${relDay(L.call,L.tz)} ${hm(L.call,L.tz)} ${L.tz}</div><button class="btn" data-notify="${L.id}">Notify ${L.closer}</button></div>`).join('')}</div>`:''}
+    ${sec('Needs action',need,'red','Nothing late. Nice.')}
+    ${sec('Later today',later,'','Nothing else due today.')}
+    ${sec('Tomorrow · preview',tom,'','Nothing due tomorrow yet.')}
+    ${covered.length?`<p class="meta" style="margin-top:14px">✓ ${covered.length} confirmation${covered.length>1?'s':''} hidden because the closer already confirmed in Closer Hub.</p>`:''}`;
+}
+function renderCalls(){
+  const list=myLeads().filter(L=>L.status!=='canceled').sort((a,b)=>a.call-b.call);
+  return `<h2 class="sec display">Appointments <span class="count">${list.length}</span></h2>
+  <div class="card tablewrap"><table><thead><tr><th>Lead</th><th>Call (lead time)</th><th>Closer</th>${state.who==='Manager'?'<th>Setter</th>':''}<th>Videos</th><th>Attendance</th><th>Next task</th></tr></thead><tbody>
+  ${list.map(L=>{const next=tasksFor(L).filter(k=>k.state==='due').sort((a,b)=>a.due-b.due)[0];
+    const v=FIELDS.videos.opts[L.videos],a=FIELDS.attendance.opts[L.attendance];
+    return `<tr><td><span class="lead" data-open="${L.id}">${esc(L.name)}</span>${state.now>L.call?' <span class="meta">(past)</span>':''}</td><td>${fmt(L.call,L.tz)}</td><td>${L.closer}</td>${state.who==='Manager'?`<td>${L.setter}</td>`:''}
+    <td class="v-${v[1]}">${v[0]}</td><td class="v-${a[1]}">${a[0]}</td><td>${next?`<span class="tag k-${next.kind}">${KIND[next.kind]}</span> <span class="meta">${hm(next.due,'ET')} ET ${relDay(next.due,'ET')}</span>`:'<span class="meta">—</span>'}</td></tr>`}).join('')}
+  </tbody></table></div>`;
+}
+function eodCounts(s){
+  // demo numbers, "auto-filled" from activity
+  return s==='Emery'?{total:23,newc:9,fu:14,proposed:6,booked:3}:{total:18,newc:7,fu:11,proposed:4,booked:2};
+}
+function renderEod(){
+  if(state.who==='Manager') return renderEodManager();
+  const s=state.who,r=eod[s],c=r.draft||eodCounts(s);
+  if(r.submitted) return `<h2 class="sec display">End of day</h2><div class="box"><p><span class="flag info">Sent ${hm(r.submitted,'ET')} ET</span></p><div class="msg">${esc(reportText(s,r.data))}</div><div class="actions"><button class="btn" data-copy-report>Copy report</button><button class="btn ghost" data-eod-edit>Edit and send again</button></div></div>`;
+  return `<h2 class="sec display">End of day · ${s}</h2>
+  <div class="box"><p class="meta" style="margin-top:0">Counts are pre-filled from today's activity. Review them before sending.</p>
+  <div class="form">
+    ${[['total','Total conversations'],['newc','New conversations'],['fu','Follow-ups'],['proposed','Calls proposed'],['booked','Calls booked']].map(([k,l])=>`<label class="f">${l}<input type="number" min="0" data-eod="${k}" value="${c[k]}"></label>`).join('')}
+  </div>
+  <p class="meta" id="eodCheck"></p>
+  <label class="f" style="margin-top:10px">Hottest leads for tomorrow (name or chat link · why · next action and time)<textarea data-eod="hot">${esc(c.hot||'')}</textarea></label>
+  <label class="f" style="margin-top:10px">Daily synopsis and team discussion notes (2–4 sentences)<textarea data-eod="syn">${esc(c.syn||'')}</textarea></label>
+  <label class="f" style="margin-top:10px">Help needed<input data-eod="help" value="${esc(c.help||'')}" placeholder="Person or issue, or none"></label>
+  <div class="actions" style="margin-top:12px"><button class="btn primary" data-eod-submit>Submit report</button></div></div>`;
+}
+function reportText(s,d){return `Setter: ${s}     Date: Tue, Dec 1
+Total conversations: ${d.total}
+New conversations: ${d.newc}
+Follow-ups: ${d.fu}
+Calls proposed: ${d.proposed}
+Calls booked: ${d.booked}
+Hottest leads for tomorrow: ${d.hot||'none'}
+Daily synopsis and team discussion notes: ${d.syn||'-'}
+Help needed: ${d.help||'none'}`}
+function renderEodManager(){
+  return `<h2 class="sec display">End of day reports · Tue, Dec 1</h2><div class="card tablewrap"><table><thead><tr><th>Setter</th><th>Status</th><th>Conversations</th><th>Booked</th><th></th></tr></thead><tbody>
+  ${SETTERS.map(s=>{const r=eod[s];return `<tr><td>${s}</td><td>${r.submitted?`<span class="flag info">Sent ${hm(r.submitted,'ET')} ET</span>`:'<span class="flag">Missing</span>'}</td><td>${r.submitted?r.data.total:'—'}</td><td>${r.submitted?r.data.booked:'—'}</td><td>${r.submitted?`<button class="btn" data-view-report="${s}">View</button>`:''}</td></tr>`}).join('')}
+  </tbody></table></div><div id="reportView"></div>`;
+}
+function renderManager(){
+  const rows=SETTERS.map(s=>{const ts=leads.filter(l=>l.setter===s).flatMap(tasksFor);
+    return {s,open:ts.filter(k=>k.state==='due').length,late:ts.filter(k=>k.state==='due'&&k.due<state.now).length,show:s==='Emery'?'78%':'64%',eod:eod[s].submitted}});
+  const alerts=leads.filter(L=>L.closerContact==='not'&&state.now<L.call&&L.status==='booked');
+  const rule=leads.filter(L=>flags(L).some(f=>f.t.startsWith('Booking rule')));
+  const late=leads.flatMap(tasksFor).filter(k=>k.state==='due'&&k.due<state.now).sort((a,b)=>a.due-b.due);
+  return `<div class="banner">Setter manager view (demo numbers).</div>
+  <div class="stats">
+    <div class="stat"><div class="n display">71%</div><small>Show rate · last 7 days (setter-booked)</small></div>
+    <div class="stat"><div class="n display">${late.length}</div><small>Late tasks right now</small></div>
+    <div class="stat"><div class="n display">${alerts.length}</div><small>Closer hasn't reached out</small></div>
+    <div class="stat"><div class="n display">${SETTERS.filter(s=>!eod[s].submitted).length}</div><small>EOD reports missing today</small></div>
+  </div>
+  <h2 class="sec display">Setters</h2><div class="card tablewrap"><table><thead><tr><th>Setter</th><th>Open tasks</th><th>Late</th><th>Show rate 7d</th><th>EOD today</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td>${r.s}</td><td>${r.open}</td><td class="${r.late?'v-bad':''}">${r.late}</td><td>${r.show}</td><td>${r.eod?`<span class="flag info">Sent</span>`:'<span class="flag">Missing</span>'}</td></tr>`).join('')}
+  </tbody></table></div>
+  <h2 class="sec display red">Late tasks <span class="count">${late.length}</span></h2>
+  <div class="card">${late.length?late.map(k=>taskRow(k,{showSetter:true})).join(''):'<div class="empty">Nothing late.</div>'}</div>
+  <h2 class="sec display">Alerts</h2><div class="card">
+  ${alerts.map(L=>`<div class="row"><span class="flag">Closer</span><div class="grow"><b>${esc(L.name)}</b> · ${L.closer} hasn't reached out · call ${relDay(L.call,L.tz)} ${hm(L.call,L.tz)} ${L.tz}</div><button class="btn" data-notify="${L.id}">Notify ${L.closer}</button></div>`).join('')}
+  ${rule.map(L=>`<div class="row"><span class="flag">Booking rule</span><div class="grow"><b>${esc(L.name)}</b> booked by ${L.setter} for ${relDay(L.call,L.tz)} ${hm(L.call,L.tz)} · same day / under 12h</div></div>`).join('')}
+  ${!alerts.length&&!rule.length?'<div class="empty">No alerts.</div>':''}</div>`;
+}
+function render(){
+  renderTabs();
+  const m=$('#main');
+  m.innerHTML=state.tab==='today'?renderToday():state.tab==='calls'?renderCalls():state.tab==='eod'?renderEod():renderManager();
+  if(state.open)renderDrawer();
+  checkEod();
+}
+
+/* ============ lead card ============ */
+function renderDrawer(){
+  const L=leads.find(l=>l.id===state.open);if(!L)return;
+  const ts=tasksFor(L).sort((a,b)=>a.due-b.due);
+  const mine=state.who===L.setter||state.who==='Manager';
+  const fl=flags(L);
+  const stLabel={sent:['Sent','good'],skipped:['Skipped','neutral'],covered:['Covered by closer','good'],expired:['Call passed','neutral'],due:['Due','warn']};
+  const csOpen=state.cs[L.id];
+  $('#drawer').innerHTML=`<div class="dhead"><button class="btn" data-close>← Back</button><b style="font-size:17px">${esc(L.name)}</b><span class="meta">${L.ig}</span><button class="btn" style="margin-left:auto" data-ig>Open IG chat</button></div>
+  <div class="dbody">
+    ${fl.length?`<div class="actions">${fl.map(f=>`<span class="flag ${f.c}">${f.t}</span>`).join('')}</div>`:''}
+    <div class="box"><div class="kv">
+      <span>Call</span><span><b>${fmt(L.call,L.tz)}</b> <span class="meta">(${relDay(L.call,L.tz)}, lead's time)</span></span>
+      <span>Closer</span><span>${L.closer}</span><span>Setter</span><span>${L.setter}</span>
+      <span>Booked</span><span>${fmt(L.booked,'ET')}</span>
+      <span>Goal</span><span>${esc(L.goal)}</span><span>Struggle</span><span>${esc(L.struggle)}</span>
+    </div></div>
+    <div class="box"><h3 class="display">Tracking</h3><div class="chips">
+      ${Object.entries(FIELDS).map(([k,f])=>{const o=f.opts[L[k]];return `<button class="chip" data-cycle="${k}"><small>${f.label} · tap to change</small><b class="v-${o[1]}">${o[0]}</b></button>`}).join('')}
+      <div class="chip" style="cursor:default"><small>Meet link in chat</small><b class="${L.done.MEET||L.done.COMBINED?'v-good':'v-warn'}">${L.done.MEET||L.done.COMBINED?'Sent '+hm(L.done.MEET||L.done.COMBINED,'ET')+' ET':'Pending'}</b></div>
+    </div>
+    ${L.caseLink?`<p class="meta" style="margin:8px 0 0">Case study link: ${L.caseLink}</p>`:''}</div>
+    <div class="box"><h3 class="display">Follow-up tasks</h3>
+      ${ts.map(k=>{const s=stLabel[k.state];const msg=k.state==='due'?message(k):'';
+        return `<div class="task ${k.state!=='due'?'covered':''}"><div class="th"><span class="tag k-${k.kind}">${KIND[k.kind]}</span><span class="meta">${dayLabel(k.due,'ET')} · ${hm(k.due,'ET')} ET</span><span class="v-${s[1]}" style="margin-left:auto;font-weight:700;font-size:13px">${s[0]}${k.at?' · '+hm(k.at,'ET'):''}</span></div>
+        <div class="meta">${k.note}</div>
+        ${msg?`<div class="msg">${msg}</div>
+        ${k.kind==='CASE'?`<div class="actions" style="margin-bottom:8px"><button class="btn" data-findcs="${L.id}">✦ Find case study</button></div>${csOpen?caseSuggestions(L):''}`:''}
+        ${mine?`<div class="actions"><button class="btn" data-copy="${L.id}|${k.kind}">Copy message</button><button class="btn primary" data-sent="${L.id}|${k.kind}">Mark sent</button>${k.kind==='CASE'?`<button class="btn ghost" data-skip="${L.id}|CASE">Skip · no good match</button>`:''}</div>`:'<p class="meta">View only.</p>'}`:''}
+        </div>`}).join('')||'<p class="meta">No tasks (canceled).</p>'}
+    </div>
+    <div class="box"><h3 class="display">From Closer Hub</h3>
+      <ul class="log">
+        <li>INTRO by ${L.closer}: ${L.closerHub.intro?'done '+fmt(L.closerHub.intro,'ET'):'not yet'}</li>
+        <li>CONFIRM by ${L.closer}: ${L.closerHub.confirmed?'confirmed '+fmt(L.closerHub.confirmed,'ET'):'not yet'}</li>
+      </ul>
+      <p class="meta" style="margin-bottom:0">Simulated. When integrated, what the closer already did hides the setter's matching task.</p>
+      ${mine&&!L.closerHub.confirmed?`<div class="actions" style="margin-top:8px"><button class="btn ghost" data-simclose="${L.id}">Demo: closer confirms in Closer Hub</button></div>`:''}
+    </div>
+    ${mine?`<div class="box"><h3 class="display">Notes for the closer</h3><textarea style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px" placeholder="Concerns, readiness, anything ${L.closer} should know before the call"></textarea>
+    <div class="actions" style="margin-top:8px"><button class="btn" data-note>Send to ${L.closer}</button><button class="btn" data-resched="${L.id}">Rescheduled</button><button class="btn danger" data-cancel="${L.id}">Canceled</button></div></div>`:''}
+  </div>`;
+}
+function caseSuggestions(L){
+  // demo: fake affinity ranking from the "second brain"
+  const pick=[CASES[(L.id)%5],CASES[(L.id+1)%5],CASES[(L.id+3)%5]];
+  const lv=[['high','High affinity'],['med','Medium'],['low','Low · could still work']];
+  return `<div style="margin-bottom:8px"><p class="meta" style="margin:0">Asked the second brain: "${esc(L.goal)}; struggles with ${esc(L.struggle)}"</p>
+  ${pick.map((c,i)=>`<div class="cs"><span class="aff ${lv[i][0]}">${lv[i][1]}</span> <b>${c.client}</b> · ${c.goal}<div class="actions" style="margin-top:6px"><span class="meta">${c.link}</span><button class="btn" style="margin-left:auto" data-usecs="${L.id}|${c.link}">Use this</button></div></div>`).join('')}</div>`;
+}
+function openLead(id){state.open=id;renderDrawer();$('#drawer').classList.add('on');$('#ov').classList.add('on')}
+function closeLead(){state.open=null;$('#drawer').classList.remove('on');$('#ov').classList.remove('on')}
+
+/* ============ eod helpers ============ */
+function readEod(){const d={};document.querySelectorAll('[data-eod]').forEach(i=>d[i.dataset.eod]=i.type==='number'?+i.value:i.value);return d}
+function checkEod(){const el=$('#eodCheck');if(!el)return;const d=readEod();
+  el.innerHTML=d.total===d.newc+d.fu?'✓ Total = new + follow-ups':`<span class="v-bad">Total (${d.total}) should equal new + follow-ups (${d.newc+d.fu})</span>`}
+
+/* ============ events ============ */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-tab],[data-open],[data-close],[data-cycle],[data-copy],[data-sent],[data-skip],[data-findcs],[data-usecs],[data-simclose],[data-notify],[data-resched],[data-cancel],[data-note],[data-ig],[data-eod-submit],[data-eod-edit],[data-copy-report],[data-view-report]');
+  if(!b){if(e.target.id==='ov')closeLead();return}
+  const d=b.dataset;
+  if(d.tab){state.tab=d.tab;render();return}
+  if(d.open){openLead(+d.open);return}
+  if('close' in d){closeLead();return}
+  const L=state.open?leads.find(l=>l.id===state.open):null;
+  if(d.cycle){const keys=Object.keys(FIELDS[d.cycle].opts);L[d.cycle]=keys[(keys.indexOf(L[d.cycle])+1)%keys.length];render();return}
+  if(d.copy){const[id,k]=d.copy.split('|');const t=tasksFor(leads.find(l=>l.id==id)).find(x=>x.kind===k);
+    const txt=message(t).replace(/<[^>]+>/g,'');navigator.clipboard?.writeText(txt).catch(()=>{});toast('Message copied');return}
+  if(d.sent){const[id,k]=d.sent.split('|');const l=leads.find(x=>x.id==id);l.done[k]=state.now;
+    if(k==='CASE'){l.caseStudy='sent'} if(k==='CONFIRM'||k==='COMBINED'){} toast('Marked sent');render();return}
+  if(d.skip){const l=leads.find(x=>x.id==d.skip.split('|')[0]);l.skipped.CASE=state.now;l.caseStudy='skipped';toast('Case study skipped');render();return}
+  if(d.findcs){state.cs[d.findcs]=true;renderDrawer();return}
+  if(d.usecs){const[id,link]=d.usecs.split('|');leads.find(x=>x.id==id).caseLink=link;toast('Case study selected');renderDrawer();return}
+  if(d.simclose){L.closerHub.confirmed=state.now;L.attendance='confirmed';toast('Closer confirmed → setter confirmation hidden');render();return}
+  if(d.notify){const l=leads.find(x=>x.id==d.notify);toast('Demo: '+l.closer+' notified in Slack');return}
+  if(d.resched){toast('Demo: new date → old tasks replaced with new ones');return}
+  if(d.cancel){L.status='canceled';toast('Canceled → sequence stopped');closeLead();render();return}
+  if('note' in d){toast('Demo: note sent to '+L.closer);return}
+  if('ig' in d){toast('Demo: opens the Instagram DM');return}
+  if('eodSubmit' in d){const s=state.who,data=readEod();eod[s].data=data;eod[s].draft=data;eod[s].submitted=state.now;toast('Report submitted');render();return}
+  if('eodEdit' in d){eod[state.who].submitted=null;render();return}
+  if('copyReport' in d){navigator.clipboard?.writeText(reportText(state.who,eod[state.who].data)).catch(()=>{});toast('Report copied');return}
+  if(d.viewReport){$('#reportView').innerHTML=`<div class="box" style="margin-top:12px"><div class="msg">${esc(reportText(d.viewReport,eod[d.viewReport].data))}</div></div>`;return}
+});
+document.addEventListener('input',e=>{if(e.target.dataset.eod)checkEod()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLead()});
+
+/* ============ demo controls ============ */
+const whoSel=$('#who');
+whoSel.innerHTML=[...SETTERS.map(s=>`<option>${s}</option>`),'<option value="Manager">Setter manager</option>'].join('');
+whoSel.onchange=()=>{state.who=whoSel.value;state.tab=state.who==='Manager'?'manager':'today';closeLead();render()};
+$('#simTime').onchange=e=>{const v=e.target.value;let day=1,t=v;if(v.startsWith('d2-')){day=2;t=v.slice(3)}const[h,m]=t.split(':').map(Number);state.now=T(2026,12,day,h,m,'ET');render()};
+$('#themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'};
+/* ============ walkthrough hook: a parent page can jump to a screen ============ */
+const TOUR={
+  today:{who:'Emery',tab:'today'}, calls:{who:'Emery',tab:'calls'},
+  booking:{who:'Luis',tab:'today',open:5}, caseStudy:{who:'Emery',tab:'today',open:1,cs:true},
+  confirm:{who:'Emery',tab:'today',open:1}, combined:{who:'Luis',tab:'today',open:5},
+  meet:{who:'Emery',tab:'today',open:3}, earlyCall:{who:'Luis',tab:'today',open:8},
+  tracking:{who:'Emery',tab:'today',open:2}, alert:{who:'Emery',tab:'today',open:7},
+  manager:{who:'Manager',tab:'manager'}, eod:{who:'Emery',tab:'eod'}, eodManager:{who:'Manager',tab:'eod'},
+  tomorrow:{who:'Emery',tab:'today',time:'d2-9:00'},
+};
+function goTour(k){const s=TOUR[k];if(!s)return;
+  closeLead();state.who=s.who;whoSel.value=s.who;state.tab=s.tab;
+  const tv=s.time||'14:00';$('#simTime').value=tv;$('#simTime').onchange({target:{value:tv}});
+  if(s.cs)state.cs[s.open]=true;
+  render();if(s.open)openLead(s.open);window.scrollTo(0,0);}
+window.addEventListener('message',e=>{if(e.data&&e.data.tour)goTour(e.data.tour)});
+
+/* ============ practice hook: a parent page loads one scenario and listens to what the setter does ============ */
+const inFrame=window.parent!==window;
+function emit(o){if(inFrame)window.parent.postMessage({hub:o},'*')}
+window.addEventListener('message',e=>{const d=e.data||{};
+  if(d.load){const p=d.load;
+    leads=p.leads.map(l=>Object.assign({ig:'@'+l.name.split(' ')[0].toLowerCase()+'.test',closerContact:'unknown',videos:'unknown',caseStudy:'pending',caseLink:'',attendance:'unconfirmed',done:{},skipped:{},closerHub:{intro:null,confirmed:null},status:'booked'},l));
+    state.who=p.who;if(!eod[p.who])eod[p.who]={submitted:null,draft:null};
+    state.now=p.now;state.tab='today';state.cs={};closeLead();
+    document.body.classList.add('practice');render();}
+  if(d.setNow){state.now=d.setNow;render();}
+});
+document.addEventListener('click',e=>{if(!inFrame)return;
+  const b=e.target.closest('[data-open],[data-cycle],[data-sent],[data-skip],[data-findcs],[data-usecs],[data-notify],[data-resched],[data-cancel],[data-copy]');if(!b)return;
+  const d=b.dataset,L=state.open?leads.find(l=>l.id===state.open):null;
+  if(d.open)emit({ev:'open',id:+d.open});
+  if(d.cycle&&L)emit({ev:'field',field:d.cycle,value:L[d.cycle]});
+  if(d.sent)emit({ev:'sent',kind:d.sent.split('|')[1]});
+  if(d.skip)emit({ev:'skip'});
+  if(d.findcs)emit({ev:'findcs'});
+  if(d.usecs)emit({ev:'usecs'});
+  if(d.copy)emit({ev:'copy',kind:d.copy.split('|')[1]});
+  if(d.notify)emit({ev:'notify'});
+  if(d.resched)emit({ev:'resched'});
+  if(d.cancel)emit({ev:'cancel'});
+});
+render();
+</script>
+<!-- ================= SPOTLIGHT TOUR LAYER ================= -->
+<style>
+.tspot{position:fixed;z-index:60;border-radius:12px;pointer-events:none;box-shadow:0 0 0 9999px rgba(4,8,18,.66);transition:top .28s ease,left .28s ease,width .28s ease,height .28s ease;outline:2px solid var(--accent);outline-offset:2px}
+.tspot.pulse::after{content:"";position:absolute;inset:-6px;border-radius:14px;border:2px solid var(--accent);animation:tpulse 1.4s ease-out infinite}
+@keyframes tpulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+.ttip{position:fixed;z-index:61;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px;transition:top .28s ease,left .28s ease}
+.ttip .tc{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.ttip h4{margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:26px;line-height:1.05;letter-spacing:.02em}
+.ttip p{margin:0;font-size:14px;color:var(--text2)}
+.ttip p b{color:var(--text)}
+.ttip .doc{font-size:13px;border-left:3px solid var(--border);padding-left:9px;color:var(--muted)}
+.ttip .idea{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--warnBg);color:var(--warn)}
+.ttip .do{font-size:13px;font-weight:700;color:var(--accent)}
+.ttip .chatb{display:block;background:var(--surface2);color:var(--text);border-radius:14px 14px 14px 4px;padding:8px 12px;margin-bottom:8px;font-size:14px}
+.ttip .tb{display:flex;gap:8px;align-items:center}
+.ttip .tb button{font:600 14px 'DM Sans',sans-serif;border-radius:9px;padding:8px 14px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.ttip .tb .tn{margin-left:auto;background:var(--primary);border-color:var(--primary);color:#fff}
+.ttip .tb .tx{border:0;background:none;color:var(--muted);padding:8px 4px;font-size:13px}
+.ttip .bar{height:4px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.ttip .bar i{display:block;height:100%;background:var(--accent);transition:width .28s ease}
+.tmodal{position:fixed;inset:0;z-index:62;background:rgba(4,8,18,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.tmodal .in{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;max-width:520px;width:100%;padding:26px;display:flex;flex-direction:column;gap:14px}
+.tmodal .eb{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tmodal h2{margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:44px;line-height:.95;letter-spacing:.02em}
+.tmodal p{margin:0;color:var(--text2)}
+.tmodal ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--text)}
+.tmodal .row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tmodal button{font:600 15px 'DM Sans',sans-serif;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.tmodal button.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.tmodal a{color:var(--accent);font-weight:600}
+.tourbtn{position:fixed;right:16px;bottom:16px;z-index:30;font:600 14px 'DM Sans',sans-serif;border-radius:999px;padding:10px 16px;border:0;background:var(--primary);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+body.touring .demo{visibility:hidden}
+.tourbtn[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.tspot,.ttip{transition:none}.tspot.pulse::after{animation:none}}
+@media (max-width:640px){
+  .ttip{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-height:42vh;overflow-y:auto;padding:12px 14px;gap:7px}
+  .ttip h4{font-size:22px}.ttip p{font-size:13px}.ttip .doc{font-size:12px}.ttip .tb button{padding:7px 12px}
+  .tmodal .in{padding:20px}.tmodal h2{font-size:36px}
+  .tourbtn{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  body.touring main, body.touring .dbody{padding-bottom:60vh}
+}
+</style>
+<script>
+(function(){
+const PRACTICE='practice.html';
+const q=s=>document.querySelector(s);
+const h2=txt=>[...document.querySelectorAll('main h2.sec')].find(h=>h.textContent.trim().startsWith(txt));
+const secCard=txt=>{const h=h2(txt);return h?[h,h.nextElementSibling]:null};
+const box=txt=>[...document.querySelectorAll('#drawer .box')].find(b=>b.querySelector('h3')&&b.querySelector('h3').textContent.trim().startsWith(txt));
+const taskOf=k=>[...document.querySelectorAll('#drawer .task')].find(t=>t.querySelector('.tag.k-'+k)&&t.querySelector('.msg'));
+const STEPS=[
+ {t:'This is your Setter Hub',x:'Every day it tells you <b>who to message and what to send</b> so the calls you book actually show up. You do the human part. The hub does the remembering.',
+  el:()=>q('header.top'),setup:{closed:true,tab:'today'}},
+ {t:'Three places to work',x:'<b>Today</b> is your to-do list. <b>Appointments</b> shows every call you booked. <b>End of day</b> is your daily report.',el:()=>q('#tabs'),setup:{closed:true,tab:'today'}},
+ {t:'Start here: Needs action',x:'Anything that should already be done shows up in red at the top. Clear this first, every shift.',el:()=>secCard('Needs action'),setup:{closed:true,tab:'today'}},
+ {t:'Later today and tomorrow',x:'What\'s still due today, and a preview of tomorrow so you can plan. A task only shows up <b>on the day it\'s due</b>.',el:()=>{const a=secCard('Later today'),b=secCard('Tomorrow');return a&&b?[...a,...b]:a},setup:{closed:true,tab:'today'}},
+ {t:'Every line is one message',x:'Tag = what to send, then the lead, the call and the due time. Times show in the lead\'s time zone, as your doc asked.',doc:'"Use the lead\'s local calendar day and time zone for all follow-ups."',
+  el:()=>q('main [data-open="1"][data-task="CASE"]')?.closest('.row'),setup:{closed:true,tab:'today'}},
+ {t:'Open Sarah\'s card',x:'Sarah\'s case study is late. Let\'s handle it.',act:'Click Open',
+  el:()=>q('main [data-open="1"][data-task="CASE"]'),wait:true,setup:{closed:true,tab:'today'}},
+ {t:'Everything about one lead',x:'Her call, the closer, and what she told you: her goal and her main struggle.',el:()=>q('#drawer .box'),setup:{open:1}},
+ {t:'Your tracking fields',x:'Exactly the fields from your doc. You set them from what the lead tells you in the DM. Nothing is guessed.',doc:'Closer contact · Videos · Case study · Attendance · Meet link in chat',
+  el:()=>q('#drawer .chips'),setup:{open:1}},
+ {t:'Try it: tap Videos',x:'Each tap moves to the next option. Once it says <b>Watched</b>, no message asks about the videos again.',act:'Tap the Videos box',
+  el:()=>q('#drawer [data-cycle="videos"]'),wait:true,setup:{open:1}},
+ {t:'The message is already written',x:'In Joey\'s voice, with the closer\'s name and the call time filled in. Anything in <b>yellow</b> is for you to fill.',
+  el:()=>taskOf('CASE')?.querySelector('.msg'),setup:{open:1}},
+ {t:'Find a case study',x:'The hub suggests 3 approved stories: best, good and possible match for what the lead is going through.',idea:true,act:'Click Find case study',
+  el:()=>q('#drawer [data-findcs]'),wait:true,setup:{open:1}},
+ {t:'Pick one',x:'One click puts the link in the message. If none fits, you can skip the case study.',idea:true,
+  el:()=>{const c=[...document.querySelectorAll('#drawer .cs')];return c.length?c:null},setup:{open:1,cs:1}},
+ {t:'Copy, paste, done',x:'<b>Copy message</b> → paste it in the Instagram DM → <b>Mark sent</b>. The hub logs the time and plans the next step.',
+  el:()=>taskOf('CASE')?.querySelector('[data-copy]')?.closest('.actions'),setup:{open:1}},
+ {t:'The whole plan for this lead',x:'Booking, case study, confirm the day before, Meet link the morning of the call. Each one with its status and time.',doc:'"Each follow-up task: due / sent / skipped, with a timestamp."',
+  el:()=>box('Follow-up tasks')?.querySelector('h3'),setup:{open:1}},
+ {t:'Works with Closer Hub',x:'If the closer already confirmed or reached out in Closer Hub, that task <b>disappears from your list</b>. The lead never gets the same message twice.',
+  el:()=>box('From Closer Hub'),setup:{open:1}},
+ {t:'Pass notes to the closer',x:'Concerns, readiness, anything the closer should know. Plus Rescheduled and Canceled: a new date rebuilds the plan, a cancel stops it.',idea:true,
+  el:()=>box('Notes for the closer'),setup:{open:1}},
+ {t:'Back to your list',x:'Close the card when you\'re done.',act:'Click Back',el:()=>q('#drawer [data-close]'),wait:true,setup:{open:1}},
+ {t:'When a closer drops the ball',x:'If a lead tells you the closer hasn\'t reached out, a red alert shows up here with a button to notify them.',doc:'"If the closer has not reached out, notify them directly."',
+  el:()=>[...document.querySelectorAll('main .flag')].find(f=>f.textContent==='Closer alert')?.closest('.card'),setup:{closed:true,tab:'today'}},
+ {t:'All your calls in one table',x:'',act:'Click Appointments',el:()=>q('[data-tab="calls"]'),wait:true,setup:{closed:true,tab:'today'}},
+ {t:'Appointments',x:'Lead, call time in their time zone, closer, videos, attendance and the next task. Click any name to open the card.',doc:'"Display the lead, assigned setter and closer, call date and time, lead\'s time zone, next task, and due time."',
+  el:()=>q('main .card'),setup:{closed:true,tab:'calls'}},
+ {t:'End of your shift',x:'',act:'Click End of day',el:()=>q('[data-tab="eod"]'),wait:true,setup:{closed:true,tab:'calls'}},
+ {t:'Your end-of-day report',x:'Your five counts (it checks total = new + follow-ups), hottest leads, synopsis and help needed. Submit, and your lead sees who sent and who\'s missing.',
+  el:()=>q('main .box'),setup:{closed:true,tab:'eod'}},
+ /* ---------- part 2: live test ---------- */
+ {t:'Now you try it, live',x:'That\'s the tour. Let\'s run a real case: you just booked a call with a new lead. Do each step yourself and watch how everything connects.',
+  el:()=>null,setup:{closed:true,tab:'today',run:()=>resetJenna()}},
+ {t:'You just booked Jenna',x:'<b>Jenna Test</b>, tomorrow at 3:00pm CT with Alan. The moment it\'s booked in GHL, her first task lands on your list.',doc:'"Send the booking confirmation, assigned closer\'s name, and pre-call videos when the call is booked."',
+  el:()=>q('main [data-open="99"][data-task="BOOKING"]')?.closest('.row'),setup:{closed:true,tab:'today'}},
+ {t:'Open Jenna',x:'',act:'Click Open',el:()=>q('main [data-open="99"][data-task="BOOKING"]'),wait:true,setup:{closed:true,tab:'today'}},
+ {t:'Your first message',x:'Already written: her name, Alan, the time in <b>her</b> time zone and the video link. You\'d copy it into her Instagram DM.',
+  el:()=>taskOf('BOOKING')?.querySelector('.msg'),setup:{open:99}},
+ {t:'Sent it? Mark it',x:'',act:'Click Mark sent',el:()=>q('#drawer [data-sent="99|BOOKING"]'),wait:true,setup:{open:99}},
+ {t:'Jenna replied',x:'<span class="chatb">Thanks! I\'ll watch the videos tonight.</span>Write down what she said.',act:'Tap Videos until it says Committed to watch',
+  el:()=>q('#drawer [data-cycle="videos"]'),wait:true,until:()=>J()?.videos==='committed',setup:{open:99}},
+ {t:'Jump to tomorrow morning',x:'Her call is <b>this afternoon</b>, so the hub puts confirmation and Meet link in <b>one</b> message. No double texting.',doc:'"For a call tomorrow afternoon or evening… combine confirmation with the next morning\'s meeting-link message."',
+  el:()=>q('main [data-open="99"]')?.closest('.row'),setup:{closed:true,tab:'today',run:()=>{state.now=T(2026,12,2,10,35,'ET');render()}}},
+ {t:'Open Jenna again',x:'',act:'Click Open',el:()=>q('main button[data-open="99"]'),wait:true,setup:{closed:true,tab:'today'}},
+ {t:'Confirm + Meet link',x:'It says "today", asks about the videos because she hasn\'t confirmed, and drops the Meet link. You\'d send it, then mark it.',act:'Click Mark sent',
+  el:()=>taskOf('COMBINED')||q('#drawer [data-sent="99|COMBINED"]'),wait:true,waitEl:()=>q('#drawer [data-sent="99|COMBINED"]'),setup:{open:99}},
+ {t:'Jenna replied',x:'<span class="chatb">Yes! Watched them all. See you at 3!</span>',act:'Set Videos to Watched and Attendance to Confirmed',
+  el:()=>[q('#drawer [data-cycle="videos"]'),q('#drawer [data-cycle="attendance"]')],wait:true,until:()=>J()?.videos==='watched'&&J()?.attendance==='confirmed',setup:{open:99}},
+ {t:'Done. Nothing forgotten.',x:'Every message went out at the right time, each one logged. Jenna is ready for Alan, and that\'s how the show rate goes up.',
+  el:()=>box('Follow-up tasks'),setup:{open:99}},
+];
+const J=()=>leads.find(l=>l.id===99);
+function resetJenna(){leads=leads.filter(l=>l.id!==99);state.now=T(2026,12,1,14,2,'ET');
+  leads.push({id:99,name:'Jenna Test',ig:'@jenna.test',setter:'Emery',closer:'Alan',tz:'CT',booked:T(2026,12,1,14,0,'ET'),call:T(2026,12,2,15,0,'CT'),
+    struggle:'stress eating at night',goal:'lose 20 lbs',closerContact:'unknown',videos:'unknown',caseStudy:'pending',caseLink:'',attendance:'unconfirmed',
+    done:{},skipped:{},closerHub:{intro:null,confirmed:null},status:'booked'});render();}
+let i=-1,spot,tip,raf,modal;
+function ensure(s){if(!s)return;
+  if(s.run)s.run();
+  if(s.tab&&state.tab!==s.tab){state.tab=s.tab;render();}
+  if(s.closed&&state.open)closeLead();
+  if(s.open){if(s.cs&&!state.cs[s.open]){state.cs[s.open]=true;}
+    if(state.open!==s.open)openLead(s.open);else renderDrawer();}
+}
+function rectOf(t){const els=(Array.isArray(t)?t:[t]).filter(Boolean);if(!els.length)return null;
+  let r=null;els.forEach(e=>{const b=e.getBoundingClientRect();if(!b.width&&!b.height)return;r=r?{l:Math.min(r.l,b.left),t:Math.min(r.t,b.top),r:Math.max(r.r,b.right),b:Math.max(r.b,b.bottom)}:{l:b.left,t:b.top,r:b.right,b:b.bottom}});return r}
+function place(){if(i<0||i>=STEPS.length)return;const s=STEPS[i];const t=s.el();const r=rectOf(t);
+  if(r){const p=6;spot.style.display='block';Object.assign(spot.style,{left:(r.l-p)+'px',top:(r.t-p)+'px',width:(r.r-r.l+2*p)+'px',height:(r.b-r.t+2*p)+'px'});
+    if(innerWidth>640){const tw=tip.offsetWidth,th=tip.offsetHeight,W=innerWidth,H=innerHeight,g=14;let x,y;
+      if(r.b+g+th<H-8){y=r.b+g;x=r.l}else if(r.t-g-th>8){y=r.t-g-th;x=r.l}else if(r.l-g-tw>8){x=r.l-g-tw;y=r.t}else{x=r.r+g;y=r.t}
+      x=Math.max(16,Math.min(x,W-tw-16));y=Math.max(16,Math.min(y,H-th-16));tip.style.left=x+'px';tip.style.top=y+'px';}}
+  else{spot.style.display='none';if(innerWidth>640){tip.style.left=Math.max(16,(innerWidth-tip.offsetWidth)/2)+'px';tip.style.top=Math.max(16,(innerHeight-tip.offsetHeight)/2)+'px';}}
+  raf=requestAnimationFrame(place);}
+function show(k){i=k;const s=STEPS[i];ensure(s.setup);
+  setTimeout(()=>{const t=s.el();const e=Array.isArray(t)?t[0]:t;if(e)scrollTarget(e)},60);
+  spot.classList.toggle('pulse',!!s.wait);
+  tip.innerHTML=`<div class="tc"><span>Step ${i+1} of ${STEPS.length}</span><button type="button" class="tx" data-tq>Skip tour</button></div>
+   <div class="bar"><i style="width:${(i+1)/STEPS.length*100}%"></i></div>
+   ${s.idea?'<span class="idea">Idea · next to build</span>':''}
+   <h4>${s.t}</h4>${s.x?`<p>${s.x}</p>`:''}${s.doc?`<p class="doc">From your doc: ${s.doc}</p>`:''}
+   ${s.act?`<span class="do">→ ${s.act}</span>`:''}
+   <div class="tb">${i>0?'<button type="button" data-tb>Back</button>':''}${s.wait?'':`<button type="button" class="tn" data-tn>${i===STEPS.length-1?'Finish':'Next'}</button>`}</div>`;
+}
+// On a phone the tip is a sheet at the bottom, so put the highlighted part near the top of the screen instead of the middle.
+function scrollTarget(e){const behavior=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+  if(innerWidth>640){e.scrollIntoView({block:'center',behavior});return}
+  const dr=e.closest('#drawer');const head=dr?dr.querySelector('.dhead'):q('header.top');
+  const off=(head?head.offsetHeight:0)+10;const d=e.getBoundingClientRect().top-off;
+  // absolute target, so a scroll that is still animating from the previous step doesn't add up
+  if(dr)dr.scrollTop=Math.max(0,dr.scrollTop+d);else window.scrollTo(0,Math.max(0,window.scrollY+d));}
+function next(){if(i>=STEPS.length-1){finish();return}show(i+1)}
+function start(){closeModal();document.body.classList.add('touring');
+  leads=leads.filter(l=>l.id!==99);state.now=T(2026,12,1,14,0,'ET');render();
+  spot=document.createElement('div');spot.className='tspot';tip=document.createElement('div');tip.className='ttip';tip.setAttribute('role','dialog');tip.setAttribute('aria-live','polite');
+  document.body.append(spot,tip);show(0);raf=requestAnimationFrame(place);hideBtn(true);}
+function stop(){cancelAnimationFrame(raf);spot&&spot.remove();tip&&tip.remove();spot=tip=null;i=-1;document.body.classList.remove('touring');hideBtn(false);}
+function finish(){stop();openModal(`<span class="eb">Tour complete</span><h2>That\'s the hub, Emery</h2>
+  <p>Everything you just saw and tried comes from your doc. Two things we still need from you:</p>
+  <ol><li>Closers already send a day-of message from Closer Hub. Who should send the Meet link the morning of the call: you, the closer, or both with different messages?</li>
+  <li>Could setters note the lead\'s goal and main struggle when they book? That powers the case study message.</li></ol>
+  <p>Want to try it hands-on? <a href="${PRACTICE}" target="_blank" rel="noopener">Practice 5 cases</a>, or explore this hub freely.</p>
+  <div class="row2"><button type="button" class="pri" data-explore>Explore on my own</button><button type="button" data-restart>Restart tour</button></div>`);}
+function openModal(html){closeModal();modal=document.createElement('div');modal.className='tmodal';modal.innerHTML=`<div class="in" role="dialog" aria-modal="true">${html}</div>`;document.body.append(modal);modal.querySelector('button')?.focus();}
+function closeModal(){modal&&modal.remove();modal=null}
+let btn;function hideBtn(h){if(!btn){btn=document.createElement('button');btn.type='button';btn.className='tourbtn';btn.textContent='Take the tour';btn.onclick=()=>{state.cs={};start()};document.body.append(btn)}btn.hidden=h}
+// block clicks outside the spotlight while touring; let the highlighted element work on "wait" steps
+document.addEventListener('click',e=>{if(i<0)return;if(tip&&tip.contains(e.target))return;const s=STEPS[i];const t=s.el();const els=(Array.isArray(t)?t:[t]).filter(Boolean);
+  const w=s.waitEl?s.waitEl():null;
+  const inside=els.some(x=>x.contains(e.target));
+  if(!inside||!s.wait){e.stopPropagation();e.preventDefault();return}
+  if(w&&!w.contains(e.target))return; // inside the highlight but not the button that completes the step
+  const at=i;
+  setTimeout(()=>{if(i!==at)return;if(s.until&&!s.until())return;next()},s.t.startsWith('Open')?320:180);},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(tip&&tip.contains(b)){if('tn' in b.dataset)next();if('tb' in b.dataset){let k=i-1;show(k)}if('tq' in b.dataset)stop();}
+  if(modal&&modal.contains(b)){if('go' in b.dataset)start();if('explore' in b.dataset){closeModal();hideBtn(false)}if('restart' in b.dataset){state.cs={};start()}}});
+document.addEventListener('keydown',e=>{if(i<0)return;if(e.key==='Escape')stop();if(e.key==='ArrowRight'&&!STEPS[i].wait)next();if(e.key==='ArrowLeft'&&i>0)show(i-1)},true);
+addEventListener('resize',()=>{});
+// welcome
+hideBtn(true);
+openModal(`<span class="eb">Strong Standard · Setter Hub</span><h2>Welcome, Emery</h2>
+ <p>You wrote the follow-up cadence. This is what it looks like as a tool. First a quick tour of the hub, then you'll book a test lead and run it yourself. About 3 minutes.</p>
+ <p style="font-size:13px;color:var(--muted)">Demo leads only. Nothing is sent to anyone.</p>
+ <div class="row2"><button type="button" class="pri" data-go>Start the tour</button><button type="button" data-explore>Skip, let me explore</button></div>`);
+})();
+</script>
+
+</body>
+</html>

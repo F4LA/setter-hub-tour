@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Setter Hub Practice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the practice coach on the left (case, checklist, lead replies), the real hub mock-up on the right where Emery does the work. */
+:root{
+  --bg:#F4F6FA;--surface:#FFFFFF;--surface2:#EAEFF6;--border:#D9DFEA;--text:#0B1324;--text2:#4A5670;--muted:#5D6A82;
+  --accent:#1D6A99;--primary:#2278AC;--onPrimary:#fff;--good:#1F8A5B;--goodBg:#E3F3EB;--bubble:#EAEFF6;
+  --display:'Bebas Neue',Impact,'Arial Narrow',sans-serif;--body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#080D1A;--surface:#0F1A30;--surface2:#1A2A48;--border:#22304D;--text:#E8EDF6;--text2:#A9B4C9;--muted:#8A97B0;
+  --accent:#3899CC;--primary:#2278AC;--good:#4FB286;--goodBg:#10261C;--bubble:#1A2A48;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#080D1A;--surface:#0F1A30;--surface2:#1A2A48;--border:#22304D;--text:#E8EDF6;--text2:#A9B4C9;--muted:#8A97B0;
+  --accent:#3899CC;--primary:#2278AC;--good:#4FB286;--goodBg:#10261C;--bubble:#1A2A48;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1360px;margin:0 auto;padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:920px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px)}
+@media (max-width:920px){.side{position:static}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cases{display:flex;gap:6px;flex-wrap:wrap}
+.cases button{font:600 13px var(--body);border:1px solid var(--border);background:var(--surface);color:var(--text2);border-radius:999px;padding:5px 11px;cursor:pointer}
+.cases button.on{background:var(--primary);border-color:var(--primary);color:var(--onPrimary)}
+.cases button.done::after{content:" ✓";color:var(--good)}
+.cases button.on.done::after{color:var(--onPrimary)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.count{font-size:13px;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;letter-spacing:.02em;margin:0;text-wrap:balance}
+.sit{margin:0;color:var(--text2)}
+.sit b{color:var(--text)}
+.clock{font-size:13px;font-weight:600;color:var(--accent)}
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.step{border:1px solid var(--border);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:6px;opacity:.5}
+.step.cur{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)}
+.step.ok{opacity:1;background:var(--goodBg);border-color:transparent}
+.step .t{display:flex;gap:8px;align-items:flex-start}
+.step .t i{font-style:normal;font-weight:700;color:var(--muted);min-width:18px}
+.step.ok .t i{color:var(--good)}
+.reply{background:var(--bubble);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;align-self:flex-start;max-width:95%}
+.reply small{display:block;font-size:11px;color:var(--muted)}
+.act{align-self:flex-start;font:600 13px var(--body);border-radius:8px;padding:6px 12px;cursor:pointer;border:1px solid var(--primary);background:var(--primary);color:var(--onPrimary)}
+.act:disabled{display:none}
+.lesson{background:var(--goodBg);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px}
+.lesson b{color:var(--good)}
+.nextc{align-self:flex-start;font:600 14px var(--body);border-radius:10px;padding:9px 16px;cursor:pointer;border:0;background:var(--primary);color:var(--onPrimary)}
+.reset{align-self:flex-start;font:600 13px var(--body);border:0;background:none;color:var(--muted);cursor:pointer;padding:0;text-decoration:underline}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.frame{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);height:min(88vh,900px)}
+@media (max-width:920px){.frame{height:680px}}
+iframe{width:100%;height:100%;border:0;display:block}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+    <span class="eyebrow">Setter Hub · practice for Emery</span>
+    <div class="cases" id="cases" aria-label="Practice cases"></div>
+    <div class="card" id="card" aria-live="polite"></div>
+  </div>
+  <div>
+    <div class="frame"><iframe id="app" src="app.html" title="Setter Hub"></iframe></div>
+    <p class="hint">This is the Setter Hub. Do each step here; the checklist ticks itself. Test leads only, nothing is sent.</p>
+  </div>
+</div>
+
+<script>
+const TZ={ET:-5,CT:-6,MT:-7,PT:-8};
+const T=(m,d,h,mi,z)=>Date.UTC(2026,m-1,d,h,mi)-TZ[z]*3600e3;
+const lead=o=>Object.assign({id:1,setter:'Emery'},o);
+const CASES=[
+ {name:'Tomorrow afternoon',title:'You just booked Jenna for tomorrow afternoon',
+  sit:'It\'s <b>Monday 4:02pm</b>. You booked <b>Jenna Test</b> for <b>Tuesday at 2:00pm CT</b> with Alan.',
+  now:T(12,7,16,2,'ET'),
+  leads:[lead({name:'Jenna Test',closer:'Alan',tz:'CT',booked:T(12,7,16,0,'ET'),call:T(12,8,14,0,'CT'),struggle:'stress eating at night',goal:'lose 20 lbs'})],
+  steps:[
+   {t:'Open Jenna\'s card (click her name on Today).',ev:{ev:'open'}},
+   {t:'Press <b>Copy message</b> on the BOOKED task, then <b>Mark sent</b>.',ev:{ev:'sent',kind:'BOOKING'}},
+   {reply:'Thanks! I\'ll watch the videos tonight.',t:'Tap <b>Videos</b> until it says <b>Committed to watch</b>.',ev:{ev:'field',field:'videos',value:'committed'}},
+   {t:'Move the clock to the next morning.',jump:T(12,8,10,35,'ET'),label:'Go to Tue 10:35am ET'},
+   {t:'One task: <b>CONFIRM + MEET</b>. Open Jenna, check the message, then <b>Mark sent</b>.',ev:{ev:'sent',kind:'COMBINED'}},
+   {reply:'Yes, watched them! See you at 2.',t:'Set <b>Videos → Watched</b> and <b>Attendance → Confirmed</b>.',all:[{ev:'field',field:'videos',value:'watched'},{ev:'field',field:'attendance',value:'confirmed'}]},
+  ],
+  lesson:'Call tomorrow afternoon = <b>2 messages</b>. Confirmation and Meet link go together the morning of the call.'},
+ {name:'In 3 days',title:'You just booked Marco for Thursday',
+  sit:'It\'s <b>Monday 11:05am</b>. You booked <b>Marco Test</b> for <b>Thursday at 5:00pm ET</b> with Boaz.',
+  now:T(12,7,11,5,'ET'),
+  leads:[lead({name:'Marco Test',closer:'Boaz',tz:'ET',booked:T(12,7,11,0,'ET'),call:T(12,10,17,0,'ET'),struggle:'no energy after work',goal:'get fit for his kids'})],
+  steps:[
+   {t:'Open Marco\'s card and send the <b>BOOKED</b> message (<b>Mark sent</b>).',ev:{ev:'sent',kind:'BOOKING'}},
+   {t:'Move the clock to the next morning.',jump:T(12,8,9,30,'ET'),label:'Go to Tue 9:30am ET'},
+   {t:'<b>CASE STUDY</b> is due. Open Marco, press <b>Find case study</b> and <b>Use this</b> on one.',ev:{ev:'usecs'}},
+   {t:'Now <b>Mark sent</b> on the case study.',ev:{ev:'sent',kind:'CASE'}},
+   {t:'Move the clock to the day before the call.',jump:T(12,9,18,0,'ET'),label:'Go to Wed 6:00pm ET'},
+   {t:'Send the <b>CONFIRM</b> message (<b>Mark sent</b>).',ev:{ev:'sent',kind:'CONFIRM'}},
+   {reply:'Still good for tomorrow! But Boaz hasn\'t messaged me yet.',t:'Tap <b>Closer contact</b> until it says <b>Not reached out</b>.',ev:{ev:'field',field:'closerContact',value:'not'}},
+   {t:'A red alert appears. Press <b>Notify Boaz</b>.',ev:{ev:'notify'}},
+   {t:'Move the clock to the morning of the call.',jump:T(12,10,9,30,'ET'),label:'Go to Thu 9:30am ET'},
+   {t:'Send the <b>MEET LINK</b> (<b>Mark sent</b>).',ev:{ev:'sent',kind:'MEET'}},
+  ],
+  lesson:'Call 2 to 7 days out = <b>booking, case study, confirm the day before, Meet link that morning</b>. If the closer hasn\'t reached out, you tell them.'},
+ {name:'Closer confirmed',title:'Alan already confirmed Ana',
+  sit:'It\'s <b>Tuesday 12:30pm ET</b>. <b>Ana Test</b> has a call <b>today at 4:00pm PT</b> with Alan. You sent the booking and the case study last week. Last night Alan confirmed her in Closer Hub.',
+  now:T(12,8,12,30,'ET'),
+  leads:[lead({name:'Ana Test',closer:'Alan',tz:'PT',booked:T(12,5,12,0,'ET'),call:T(12,8,16,0,'PT'),struggle:'back pain',goal:'move without pain',
+    closerContact:'reached',caseStudy:'sent',caseLink:'ss.link/cs-linda',attendance:'confirmed',
+    done:{BOOKING:T(12,5,12,5,'ET'),CASE:T(12,6,10,0,'ET')},closerHub:{intro:T(12,6,15,0,'ET'),confirmed:T(12,7,21,0,'ET')}})],
+  steps:[
+   {t:'Open Ana\'s card.',ev:{ev:'open'}},
+   {t:'Look at <b>Follow-up tasks</b>: CONFIRM says <b>Covered by closer</b>. You don\'t send it.',ack:'Got it'},
+   {t:'Send the <b>MEET LINK</b> (<b>Mark sent</b>). Notice it says "today".',ev:{ev:'sent',kind:'MEET'}},
+  ],
+  lesson:'If the closer already did it in Closer Hub, <b>it disappears from your list</b>. The lead never gets two confirmations.'},
+ {name:'Very early call',title:'Luis booked a 7:30am call',
+  sit:'It\'s <b>Monday 2:02pm</b>. You booked <b>Luis Test</b> for <b>Tuesday at 7:30am ET</b> with Boaz.',
+  now:T(12,7,14,2,'ET'),
+  leads:[lead({name:'Luis Test',closer:'Boaz',tz:'ET',booked:T(12,7,14,0,'ET'),call:T(12,8,7,30,'ET'),struggle:'busy schedule',goal:'lose weight'})],
+  steps:[
+   {t:'Open Luis\'s card and send the <b>BOOKED</b> message.',ev:{ev:'sent',kind:'BOOKING'}},
+   {t:'Move the clock to tonight.',jump:T(12,7,19,0,'ET'),label:'Go to Mon 7:00pm ET'},
+   {t:'<b>CONFIRM + MEET</b> is due tonight, since 7:30am is too early for a morning message. Send it.',ev:{ev:'sent',kind:'COMBINED'}},
+  ],
+  lesson:'Very early call = <b>confirm and Meet link the evening before</b>.'},
+ {name:'Lead cancels',title:'Sofia needs to cancel',
+  sit:'It\'s <b>Tuesday 9:30am</b>. <b>Sofia Test</b> is booked for <b>Thursday at 1:00pm CT</b> with Alan. You already sent the booking message.',
+  now:T(12,8,9,30,'ET'),
+  leads:[lead({name:'Sofia Test',closer:'Alan',tz:'CT',booked:T(12,7,10,0,'ET'),call:T(12,10,13,0,'CT'),struggle:'tried every diet',goal:'stop yo-yo dieting',
+    done:{BOOKING:T(12,7,10,5,'ET')}})],
+  steps:[
+   {reply:'Hey, something came up at work. I need to cancel Thursday.',t:'Open Sofia\'s card.',ev:{ev:'open'}},
+   {t:'At the bottom, press <b>Canceled</b>.',ev:{ev:'cancel'}},
+  ],
+  lesson:'Canceled = <b>every pending message stops</b>. If she books a new time, the hub builds a new plan for the new date.'},
+];
+const frame=document.getElementById('app'),card=document.getElementById('card'),casesEl=document.getElementById('cases');
+let c=0,s=0,got=[],ready=false;const finished=new Set();
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function clockLabel(ms){const d=new Date(ms+TZ.ET*3600e3);const h=d.getUTCHours(),m=d.getUTCMinutes();return DAYS[d.getUTCDay()]+' '+((h%12)||12)+':'+String(m).padStart(2,'0')+(h<12?'am':'pm')+' ET'}
+let now=0;
+function send(o){if(ready)frame.contentWindow.postMessage(o,'*')}
+function load(k){c=k;s=0;got=[];now=CASES[c].now;
+  send({load:{who:'Emery',now,leads:JSON.parse(JSON.stringify(CASES[c].leads))}});draw();}
+function draw(){
+  const C=CASES[c],done=s>=C.steps.length;
+  casesEl.innerHTML=CASES.map((x,k)=>`<button type="button" data-c="${k}" class="${k===c?'on':''} ${finished.has(k)?'done':''}">${k+1}. ${x.name}</button>`).join('');
+  card.innerHTML=`<span class="count">Case ${c+1} of ${CASES.length}</span><h1>${C.title}</h1><p class="sit">${C.sit}</p><span class="clock">Hub clock: ${clockLabel(now)}</span>
+  <ol class="steps">${C.steps.map((st,k)=>{const cls=k<s?'ok':k===s?'cur':'';
+    return `<li class="step ${cls}">${st.reply&&k<=s?`<div class="reply"><small>${C.leads[0].name.split(' ')[0]} replied</small>${st.reply}</div>`:''}
+    <div class="t"><i>${k<s?'✓':k+1}</i><span>${st.t}</span></div>
+    ${k===s&&st.jump?`<button type="button" class="act" data-jump>${st.label}</button>`:''}
+    ${k===s&&st.ack?`<button type="button" class="act" data-ack>${st.ack}</button>`:''}</li>`}).join('')}</ol>
+  ${done?`<div class="lesson">${C.lesson}</div>${c<CASES.length-1?`<button type="button" class="nextc" data-next>Next case</button>`:'<div class="lesson"><b>That\'s all 5 cases.</b> This is how the Setter Hub would run your follow-ups every day.</div>'}`:''}
+  <button type="button" class="reset" data-reset>Restart this case</button>`;
+}
+function advance(){s++;got=[];if(s>=CASES[c].steps.length)finished.add(c);draw()}
+const match=(a,b)=>Object.keys(a).every(k=>a[k]===b[k]);
+window.addEventListener('message',e=>{const h=e.data&&e.data.hub;if(!h)return;const st=CASES[c].steps[s];if(!st)return;
+  if(st.ev&&match(st.ev,h))return advance();
+  if(st.all){st.all.forEach((x,k)=>{if(match(x,h))got[k]=true});
+    // the two fields may be set in any order; the latest value of each counts
+    st.all.forEach((x,k)=>{if(x.field===h.field&&x.value!==h.value)got[k]=false});
+    if(st.all.every((x,k)=>got[k]))advance();}
+});
+card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if('jump' in b.dataset){now=CASES[c].steps[s].jump;send({setNow:now});advance()}
+  if('ack' in b.dataset)advance();
+  if('next' in b.dataset)load(c+1);
+  if('reset' in b.dataset)load(c);
+});
+casesEl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)load(+b.dataset.c)});
+frame.addEventListener('load',()=>{ready=true;load(c)});
+draw();
+</script>
+
+</body>
+</html>
